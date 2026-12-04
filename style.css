@@ -617,30 +617,47 @@ canvas {
     line-height: 1.25;
 }
 
-/* FISH ON LOGO — BOTTOM OF NAVIGATION */
+/* ========================================
+   FISH ON LOGO — NAVIGATION
+======================================== */
 
-.fishon-logo {
-    display: flex;
+.section-nav a.fishon-logo {
+    display: flex !important;
     align-items: center;
     justify-content: center;
+
+    width: 48px !important;
+    height: 35px !important;
+    min-width: 48px;
+
     margin-top: auto;
-    width: 48px;
     flex-shrink: 0;
 }
 
-.fishon-logo img {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 35px;
+.section-nav a.fishon-logo img {
+    display: block !important;
+
+    width: 48px !important;
+    height: 35px !important;
+
+    max-width: 48px !important;
+    max-height: 35px !important;
+
     object-fit: contain;
 }
 
-/* MOBILE NAVIGATION */
+/* MOBILE */
 @media (max-width: 600px) {
-    .fishon-logo {
+    .section-nav a.fishon-logo {
+        width: 42px !important;
+        min-width: 42px;
+        height: 35px !important;
         margin-top: 0;
         margin-left: auto;
-        width: 42px;
+    }
+
+    .section-nav a.fishon-logo img {
+        width: 42px !important;
+        max-width: 42px !important;
     }
 }
