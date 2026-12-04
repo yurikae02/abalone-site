@@ -177,7 +177,7 @@ body {
 
     margin: 0 auto;
 
-    font-size: 20px;
+    font-size: 24px;
     line-height: 1.5;
 
     overflow-wrap: break-word;
@@ -239,10 +239,11 @@ body {
 
 .article a {
     color: inherit;
+    transition: color 0.2s ease;
 }
 
 .article a:hover {
-    color: #777;
+    color: #8ecae6;
 }
 
 
@@ -253,8 +254,8 @@ body {
 .article-image {
     display: block;
 
-    width: 80%;
-    max-width: 80%;
+    width: 76%;
+    max-width: 76%;
 
     height: auto;
 
@@ -265,11 +266,10 @@ body {
     transition: opacity 0.5s ease;
 }
 
-/* Images brighten on hover and stay bright afterward */
+/* Images brighten when they reach eye level */
 
-.article-image:hover,
 .article-image.revealed {
-    opacity: 0.8 !important;
+    opacity: 0.8;
 }
 
 
@@ -278,8 +278,8 @@ body {
 ======================================== */
 
 .article-figure {
-    width: 80%;
-    max-width: 80%;
+    width: 76%;
+    max-width: 76%;
 
     margin: 30px auto;
 }
@@ -300,10 +300,11 @@ body {
 
     margin: 8px auto 0;
 
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     line-height: 1.4;
 
     color: #777;
+    opacity: 0.9;
     font-style: italic;
     text-align: left;
 }
@@ -478,7 +479,7 @@ canvas {
     .article-header p {
         width: 100%;
         max-width: 100%;
-        font-size: 18px;
+        font-size: 22px;
     }
 
 
@@ -506,25 +507,25 @@ canvas {
     /* IMAGES */
 
     .article-image {
-        width: 80%;
-        max-width: 80%;
+        width: 94%;
+        max-width: 94%;
         margin: 25px auto;
     }
 
     .article-figure {
-        width: 100%;
-        max-width: 100%;
+        width: 94%;
+        max-width: 94%;
         margin: 30px auto;
     }
 
     .article-figure .article-image {
-        width: 80%;
-        max-width: 80%;
+        width: 100%;
+        max-width: 100%;
         margin: 25px auto;
     }
 
     .article-figure figcaption {
-        width: 80%;
+        width: 100%;
         margin: 8px auto 0;
     }
 
@@ -533,13 +534,6 @@ canvas {
 
     .info-grid {
         width: 100%;
-    }
-
-
-    /* TOUCHSCREENS */
-
-    .article-image {
-        opacity: 0.8;
     }
 
 }
@@ -565,4 +559,88 @@ canvas {
         transition: none;
     }
 
+}
+
+/* ========================================
+   HYPERLINK HOVER
+======================================== */
+
+/* Prevent the third section from changing color as a whole */
+#section-3,
+#section-3:hover,
+#section-3 * {
+    color: inherit;
+}
+
+/* Only individual text links turn light blue */
+.article p a {
+    color: inherit;
+    transition: color 0.25s ease;
+}
+
+.article p a:hover {
+    color: #8ecae6 !important;
+}
+
+/* Keep navigation colors independent */
+.section-nav a:hover {
+    color: inherit;
+}
+
+
+/* ========================================
+   IMAGE OPACITY — SCROLL ONLY
+======================================== */
+
+/* Remove all hover-based image opacity changes */
+.article-image,
+.article-image:hover,
+.article-figure:hover .article-image {
+    opacity: 0.2 !important;
+    transition: opacity 0.7s ease;
+}
+
+/* Image brightens after reaching eye level */
+.article-image.eye-level-revealed,
+.article-image.eye-level-revealed:hover,
+.article-figure:hover .article-image.eye-level-revealed {
+    opacity: 0.8 !important;
+}
+
+
+/* ========================================
+   SUBTITLE SIZE
+======================================== */
+
+.article-header p:first-of-type {
+    font-size: clamp(30px, 3.5vw, 48px);
+    line-height: 1.25;
+}
+
+/* FISH ON LOGO — BOTTOM OF NAVIGATION */
+
+.fishon-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: auto;
+    width: 48px;
+    flex-shrink: 0;
+}
+
+.fishon-logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 35px;
+    object-fit: contain;
+}
+
+/* MOBILE NAVIGATION */
+@media (max-width: 600px) {
+    .fishon-logo {
+        margin-top: 0;
+        margin-left: auto;
+        width: 42px;
+    }
 }

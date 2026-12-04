@@ -1,13 +1,13 @@
-
 /* ========================================
-   ALL ARTICLE SECTIONS
+   ARTICLE SECTIONS
 ======================================== */
 
 const sections = document.querySelectorAll(".article-section");
+const images = document.querySelectorAll(".article-image");
 
 
 /* ========================================
-   SECTION REVEAL ON SCROLL
+   SECTION REVEAL
 ======================================== */
 
 function revealOnScroll() {
@@ -15,9 +15,8 @@ function revealOnScroll() {
     sections.forEach(section => {
 
         const sectionTop = section.getBoundingClientRect().top;
-        const windowHeight = window.innerHeight;
 
-        if (sectionTop < windowHeight * 0.8) {
+        if (sectionTop < window.innerHeight * 0.8) {
             section.classList.add("visible");
         }
 
@@ -27,18 +26,27 @@ function revealOnScroll() {
 
 
 /* ========================================
-   IMAGE OPACITY
+   IMAGE REVEAL AT EYE LEVEL
 ======================================== */
 
-const images = document.querySelectorAll(".article-image");
+function revealImagesAtEyeLevel() {
 
-images.forEach(image => {
+    // Eye-level position: 45% down the viewport
+    const eyeLevel = window.innerHeight * 0.45;
 
-    image.addEventListener("mouseenter", () => {
-        image.classList.add("revealed");
+    images.forEach(image => {
+
+        const imageTop = image.getBoundingClientRect().top;
+
+        // Once the top of the image reaches eye level,
+        // increase its opacity permanently.
+        if (imageTop <= eyeLevel) {
+            image.classList.add("eye-level-revealed");
+        }
+
     });
 
-});
+}
 
 
 /* ========================================
@@ -70,6 +78,7 @@ function updateActiveNav() {
         marker.classList.remove("active");
 
         if (
+            currentSection &&
             marker.getAttribute("href") === "#" + currentSection.id
         ) {
             marker.classList.add("active");
@@ -81,17 +90,28 @@ function updateActiveNav() {
 
 
 /* ========================================
-   SCROLL AND RESIZE EVENTS
+   UPDATE ON SCROLL
 ======================================== */
 
 function updatePage() {
 
     revealOnScroll();
+    revealImagesAtEyeLevel();
     updateActiveNav();
 
 }
 
+
+/* ========================================
+   EVENT LISTENERS
+======================================== */
+
 window.addEventListener("scroll", updatePage);
 window.addEventListener("resize", updatePage);
+
+
+/* ========================================
+   INITIAL LOAD
+======================================== */
 
 updatePage();
